@@ -14,12 +14,12 @@ if TYPE_CHECKING:
 
 
 SUPPORTED_MODELS = {
-    "claude-sonnet-4-5",
-    "claude-sonnet-4",
-    "claude-opus-4",
-    "claude-3-5-sonnet-20241022",
-    "claude-3-5-sonnet-20240620",
+    "claude-haiku-4-5",
+    "claude-sonnet-5",
+    "claude-opus-4-8",
 }
+
+DEFAULT_MODEL = "claude-haiku-4-5"
 
 IMAGE_MEDIA_TYPES = {
     ".jpg": "image/jpeg",
@@ -185,13 +185,13 @@ def _validate_file_format(
     return media_type_map[extension]
 
 
-def parse_with_claude(url: str, api_key: str, model: str = "claude-sonnet-4-5") -> Recipe:
+def parse_with_claude(url: str, api_key: str, model: str = DEFAULT_MODEL) -> Recipe:
     """Parse a recipe using Claude's structured output API.
 
     Args:
         url: URL of the recipe page
         api_key: Anthropic API key
-        model: Claude model to use (default: claude-sonnet-4-5)
+        model: Claude model to use (default: claude-haiku-4-5)
 
     Returns:
         Parsed Recipe object
@@ -230,7 +230,7 @@ def parse_with_claude(url: str, api_key: str, model: str = "claude-sonnet-4-5") 
 
 
 def parse_recipe_from_image(
-    image_path: Union[str, Path], api_key: str, model: str = "claude-sonnet-4-5"
+    image_path: Union[str, Path], api_key: str, model: str = DEFAULT_MODEL
 ) -> Recipe:
     """Parse a recipe from an image using Claude's vision API.
 
@@ -240,7 +240,7 @@ def parse_recipe_from_image(
     Args:
         image_path: Path to the image file (jpg, png, gif, webp)
         api_key: Anthropic API key
-        model: Claude model to use (default: claude-sonnet-4-5)
+        model: Claude model to use (default: claude-haiku-4-5)
 
     Returns:
         Parsed Recipe object
@@ -291,7 +291,7 @@ def parse_recipe_from_image(
 
 
 def parse_recipe_from_document(
-    document_path: Union[str, Path], api_key: str, model: str = "claude-sonnet-4-5"
+    document_path: Union[str, Path], api_key: str, model: str = DEFAULT_MODEL
 ) -> Recipe:
     """Parse a recipe from a document using Claude's file API.
 
@@ -301,7 +301,7 @@ def parse_recipe_from_document(
     Args:
         document_path: Path to the document file (pdf, docx, txt, md)
         api_key: Anthropic API key
-        model: Claude model to use (default: claude-sonnet-4-5)
+        model: Claude model to use (default: claude-haiku-4-5)
 
     Returns:
         Parsed Recipe object

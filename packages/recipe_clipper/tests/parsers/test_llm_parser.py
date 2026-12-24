@@ -81,7 +81,7 @@ def test_parse_with_claude_success():
     mock_anthropic_class.assert_called_once_with(api_key=api_key)
     mock_client.beta.messages.parse.assert_called_once()
     call_args = mock_client.beta.messages.parse.call_args
-    assert call_args.kwargs["model"] == "claude-sonnet-4-5"
+    assert call_args.kwargs["model"] == "claude-haiku-4-5"
     assert call_args.kwargs["output_format"] == Recipe
     assert "structured-outputs-2025-11-13" in call_args.kwargs["betas"]
     assert "web-fetch-2025-09-10" in call_args.kwargs["betas"]
@@ -91,7 +91,7 @@ def test_parse_with_claude_custom_model():
     """Test using a custom supported model."""
     url = "https://example.com/recipe"
     api_key = "sk-ant-test-key"
-    model = "claude-opus-4"
+    model = "claude-opus-4-8"
 
     mock_recipe = Recipe(
         title="Simple Recipe",
@@ -258,7 +258,7 @@ def test_parse_recipe_from_image_success():
         assert content[1]["type"] == "text"
 
         # Verify structured outputs
-        assert call_args.kwargs["model"] == "claude-sonnet-4-5"
+        assert call_args.kwargs["model"] == "claude-haiku-4-5"
         assert call_args.kwargs["output_format"] == Recipe
         assert "structured-outputs-2025-11-13" in call_args.kwargs["betas"]
     finally:
@@ -464,7 +464,7 @@ def test_parse_recipe_from_document_pdf_success():
         assert content[1]["type"] == "text"
 
         # Verify structured outputs and PDF beta
-        assert call_args.kwargs["model"] == "claude-sonnet-4-5"
+        assert call_args.kwargs["model"] == "claude-haiku-4-5"
         assert call_args.kwargs["output_format"] == Recipe
         assert "structured-outputs-2025-11-13" in call_args.kwargs["betas"]
         assert "pdfs-2024-09-25" in call_args.kwargs["betas"]

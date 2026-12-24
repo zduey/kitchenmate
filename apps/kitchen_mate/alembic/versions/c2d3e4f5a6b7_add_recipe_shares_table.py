@@ -5,6 +5,7 @@ Revises: b1c2d3e4f5a6
 Create Date: 2026-04-18 00:00:01.000000
 
 """
+
 from typing import Sequence, Union
 
 import sqlalchemy as sa
@@ -29,9 +30,7 @@ def upgrade() -> None:
         sa.UniqueConstraint("share_token"),
     )
     op.create_index("idx_recipe_shares_share_token", "recipe_shares", ["share_token"])
-    op.create_index(
-        "idx_recipe_shares_user_recipe_id", "recipe_shares", ["user_recipe_id"]
-    )
+    op.create_index("idx_recipe_shares_user_recipe_id", "recipe_shares", ["user_recipe_id"])
 
 
 def downgrade() -> None:
