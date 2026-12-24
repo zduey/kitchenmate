@@ -75,7 +75,7 @@ recipe-clipper clip-image recipe-card.png --format json --output recipe.json
 recipe-clipper clip-document recipe.pdf
 
 # With custom model
-recipe-clipper clip-document cookbook.docx --model claude-opus-4 --format markdown
+recipe-clipper clip-document cookbook.docx --model claude-opus-4-8 --format markdown
 ```
 
 ### Library Usage
@@ -124,7 +124,7 @@ api_key = os.getenv("ANTHROPIC_API_KEY")
 recipe = parse_recipe_from_image(
     image_path="cookbook-photo.jpg",
     api_key=api_key,
-    model="claude-sonnet-4-5"
+    model="claude-haiku-4-5"
 )
 
 print(recipe.title)
@@ -186,11 +186,9 @@ ANTHROPIC_API_KEY=your-api-key-here
 
 ### Supported Models
 
-- `claude-sonnet-4-5` (default, recommended)
-- `claude-sonnet-4`
-- `claude-opus-4`
-- `claude-3-5-sonnet-20241022`
-- `claude-3-5-sonnet-20240620`
+- `claude-haiku-4-5` (default — fastest and most cost-effective for structured extraction)
+- `claude-sonnet-5` (higher quality on messy/complex sources, at higher cost)
+- `claude-opus-4-8` (most capable, for the hardest extraction cases)
 
 ## Recipe Data Model
 

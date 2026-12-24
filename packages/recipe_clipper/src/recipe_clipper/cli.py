@@ -178,7 +178,7 @@ def clip_image(
         help="Anthropic API key (required, can also use ANTHROPIC_API_KEY env var)",
     ),
     model: str = typer.Option(
-        "claude-sonnet-4-5",
+        "claude-haiku-4-5",
         "--model",
         "-m",
         help="Claude model to use",
@@ -231,7 +231,7 @@ def clip_document(
         help="Anthropic API key (required, can also use ANTHROPIC_API_KEY env var)",
     ),
     model: str = typer.Option(
-        "claude-sonnet-4-5",
+        "claude-haiku-4-5",
         "--model",
         "-m",
         help="Claude model to use",
