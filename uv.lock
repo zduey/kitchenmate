@@ -2474,10 +2474,12 @@ dependencies = [
 
 [package.optional-dependencies]
 dev = [
+    { name = "mypy" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "respx" },
+    { name = "ruff" },
 ]
 export = [
     { name = "pillow" },
@@ -2511,6 +2513,7 @@ requires-dist = [
     { name = "google-generativeai", marker = "extra == 'llm'", specifier = ">=0.3.0" },
     { name = "google-generativeai", marker = "extra == 'llm-google'", specifier = ">=0.3.0" },
     { name = "httpx", specifier = ">=0.27.0" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.8.0" },
     { name = "openai", marker = "extra == 'llm'", specifier = ">=1.0.0" },
     { name = "openai", marker = "extra == 'llm-openai'", specifier = ">=1.0.0" },
     { name = "pillow", marker = "extra == 'export'", specifier = ">=10.0.0" },
@@ -2522,6 +2525,7 @@ requires-dist = [
     { name = "recipe-scrapers", specifier = ">=15.0.0" },
     { name = "respx", marker = "extra == 'dev'", specifier = ">=0.21.0" },
     { name = "rich", specifier = ">=13.0.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.3.0" },
     { name = "typer", specifier = ">=0.12.0" },
     { name = "weasyprint", marker = "extra == 'export'", specifier = ">=61.0" },
 ]

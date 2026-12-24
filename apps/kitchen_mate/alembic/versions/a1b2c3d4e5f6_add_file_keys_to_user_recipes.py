@@ -5,6 +5,7 @@ Revises: ede6c69f37ad
 Create Date: 2026-04-11 00:00:00.000000
 
 """
+
 from typing import Sequence, Union
 
 import sqlalchemy as sa

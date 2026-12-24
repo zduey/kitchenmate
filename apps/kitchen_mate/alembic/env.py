@@ -7,7 +7,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
-from sqlalchemy.ext.asyncio import create_async_engine, async_engine_from_config
+from sqlalchemy.ext.asyncio import create_async_engine
 
 # Import models for autogenerate support
 from kitchen_mate.database.models import Base
@@ -16,7 +16,7 @@ config = context.config
 target_metadata = Base.metadata
 
 # Get database path from environment or use default
-db_path = os.getenv('CACHE_DB_PATH', 'kitchenmate.db')
+db_path = os.getenv("CACHE_DB_PATH", "kitchenmate.db")
 db_url = f"sqlite+aiosqlite:///{db_path}"
 
 if config.config_file_name is not None:

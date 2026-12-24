@@ -5,6 +5,7 @@ Revises: c2d3e4f5a6b7
 Create Date: 2026-04-18 00:00:02.000000
 
 """
+
 from typing import Sequence, Union
 
 import sqlalchemy as sa
@@ -38,9 +39,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["kitchen_id"], ["kitchens.id"]),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index(
-        "uq_kitchen_member", "kitchen_members", ["kitchen_id", "user_id"], unique=True
-    )
+    op.create_index("uq_kitchen_member", "kitchen_members", ["kitchen_id", "user_id"], unique=True)
     op.create_index("idx_kitchen_members_user_id", "kitchen_members", ["user_id"])
 
     op.create_table(
